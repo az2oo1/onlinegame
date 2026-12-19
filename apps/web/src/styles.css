@@ -1,0 +1,1897 @@
+/* ==========================================================================
+   PulseArena — Warm Lecture-Hall Paper (Arabic RTL + Thmanyah Typography)
+   Logical CSS properties throughout, real Thmanyah Sans & Serif Display WOFF2,
+   zero letter-spacing on Arabic, 4px grid, nested radii, single easing curve.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Thmanyah Serif Text';
+  src: url('/fonts/thmanyah-serif-text-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Thmanyah Serif Text';
+  src: url('/fonts/thmanyah-serif-text-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Thmanyah Serif Text';
+  src: url('/fonts/thmanyah-serif-text-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Thmanyah Sans';
+  src: url('/fonts/thmanyah-sans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Thmanyah Sans';
+  src: url('/fonts/thmanyah-sans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-editorial: 'Thmanyah Serif Text', system-ui, serif;
+  --font-digital: 'Thmanyah Sans', system-ui, sans-serif;
+  /* Warm paper neutral ramp */
+  --bg: #f7f4ee;
+  --surface: #fdfbf7;
+  --raised: #efe9df;
+  --raised-hover: #e6dfd2;
+
+  /* Quiet hairline borders (primary ink at 9% and 16%) */
+  --line: rgba(31, 27, 22, 0.09);
+  --line-strong: rgba(31, 27, 22, 0.16);
+
+  /* Three text roles */
+  --ink: #1f1b16;
+  --ink-2: #5e554a;
+  --ink-3: #7b7266;
+
+  /* Single chrome accent (vermilion: 5.0:1 on #fdfbf7, 5.1:1 with white text) */
+  --accent: #c9441e;
+  --accent-hover: #b23a18;
+  --accent-soft: rgba(201, 68, 30, 0.08);
+
+  /* Semantic roles toned into warm paper ramp */
+  --ok: #1d7a46;
+  --ok-soft: rgba(29, 122, 70, 0.1);
+  --err: #b92b27;
+  --err-soft: rgba(185, 43, 39, 0.1);
+  --warn: #9e6700;
+
+  /* Grounded print-ink hues reserved strictly for Stay Awake answer pads */
+  --pad-0: #b83a24;
+  --pad-1: #1d5594;
+  --pad-2: #9c6b0b;
+  --pad-3: #246b43;
+
+  /* Radii (nested math: panel 16 - 8 = 8 control; keycap 4) */
+  --r-panel: 16px;
+  --r-card: 12px;
+  --r-control: 8px;
+  --r-keycap: 4px;
+
+  /* Subtle neutral elevation on light ground */
+  --shadow-sm: 0 1px 2px rgba(31, 27, 22, 0.05);
+  --shadow-md: 0 8px 24px rgba(31, 27, 22, 0.07);
+
+  /* Motion: single curve & concise durations */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-mid: 200ms;
+  --dur-enter: 320ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Thmanyah Serif Text', system-ui, -apple-system, serif;
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 400;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', 'Thmanyah Sans', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Mirror directional icons only in RTL */
+[dir='rtl'] .icon-directional {
+  transform: scaleX(-1);
+}
+
+/* Global keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   App Viewport Shell (56px header + fluid stage + 40px quiet footer)
+   ========================================================================== */
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 56px 1fr auto;
+}
+
+/* Quiet Header */
+.topbar {
+  height: 56px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-inline: 32px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background-color: var(--ink);
+  color: var(--surface);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+/* Inline hairline telemetry rail — zero glowing pills */
+.telemetry-rail {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.telem-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.telem-item strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.telem-sep {
+  width: 1px;
+  height: 12px;
+  background-color: var(--line-strong);
+  flex: none;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--ink-3);
+  flex: none;
+}
+
+.status-dot.live {
+  background-color: var(--ok);
+}
+
+.status-dot.warn {
+  background-color: var(--warn);
+}
+
+.status-dot.err {
+  background-color: var(--err);
+}
+
+/* Main Stage — no unconditional enter animation so updates never flash */
+.stage {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stage-enter {
+  animation: stage-enter var(--dur-enter) var(--ease) both;
+}
+
+@keyframes stage-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Typography & Common Controls (Arabic: letter-spacing 0, line-height 1.35-1.7)
+   ========================================================================== */
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.page-title {
+  font-family: 'Thmanyah Serif Text', serif;
+  font-size: clamp(30px, 3.8vw, 44px);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.section-title {
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.subtext {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.meta {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.panel {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding-inline: 6px;
+  border-radius: var(--r-keycap);
+  font-family: 'JetBrains Mono', 'Thmanyah Serif Text', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  background-color: var(--raised);
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 1px 0 var(--line-strong);
+}
+
+/* Forms */
+.field-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.input {
+  width: 100%;
+  height: 44px;
+  padding-inline: 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--line-strong);
+  background-color: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  text-align: start;
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.input::placeholder {
+  color: var(--ink-3);
+}
+
+.input:hover {
+  border-color: rgba(31, 27, 22, 0.28);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Code / PIN input reads LTR while aligning to the right edge in RTL */
+.input-pin {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: end;
+}
+
+/* Buttons */
+.btn {
+  height: 44px;
+  padding-inline: 16px;
+  border-radius: var(--r-control);
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-sm {
+  height: 36px;
+  padding-inline: 12px;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background-color: var(--ink);
+  color: var(--surface);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #332d26;
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-accent:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--raised);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--raised-hover);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--ink-2);
+  border-color: var(--line);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--raised);
+  color: var(--ink);
+}
+
+.btn-danger-quiet {
+  background-color: var(--err-soft);
+  color: var(--err);
+  border-color: rgba(185, 43, 39, 0.24);
+}
+
+.btn-danger-quiet:hover:not(:disabled) {
+  background-color: rgba(185, 43, 39, 0.16);
+}
+
+/* ==========================================================================
+   Screen 1: Home (Asymmetric Split — Editorial Join on Start, Host Desk on End)
+   ========================================================================== */
+
+.home-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.home-lead {
+  display: grid;
+  gap: 24px;
+}
+
+.home-heading {
+  display: grid;
+  gap: 12px;
+  max-width: 580px;
+}
+
+.join-panel {
+  max-width: 540px;
+}
+
+.join-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 180px);
+  gap: 12px;
+}
+
+.game-index {
+  display: grid;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  max-width: 540px;
+}
+
+.game-index-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.game-index-row:last-child {
+  border-bottom: 0;
+}
+
+.game-index-num {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.game-index-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.game-index-desc {
+  font-size: 14px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+/* Host / Create Room Panel */
+.host-panel {
+  display: grid;
+  gap: 20px;
+}
+
+.host-head {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.game-checklist {
+  display: grid;
+  gap: 8px;
+}
+
+.game-option {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--r-control);
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.game-option:hover {
+  border-color: var(--line-strong);
+  background-color: var(--raised);
+}
+
+.game-option input {
+  margin: 4px 0 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.game-option-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.game-option-desc {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   Screen 2: Lobby (Asymmetric Ticket Column + Fluid Roster)
+   ========================================================================== */
+
+.lobby-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.pin-ticket {
+  display: grid;
+  gap: 20px;
+}
+
+.pin-block {
+  padding: 20px;
+  border-radius: var(--r-card);
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+
+.pin-value {
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  text-align: start;
+}
+
+.room-facts {
+  display: grid;
+  gap: 8px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.fact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.fact-row span:first-child {
+  color: var(--ink-3);
+}
+
+.fact-row span:last-child {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.ticket-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.roster-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.roster-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(192px, 1fr));
+  gap: 8px;
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+.roster-row {
+  height: 44px;
+  padding-inline: 12px;
+  border-radius: var(--r-control);
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.roster-row.is-me {
+  background-color: var(--surface);
+  border-color: var(--accent);
+}
+
+.roster-row.is-offline {
+  opacity: 0.55;
+  border-style: dashed;
+}
+
+.roster-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.roster-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.leader-icon {
+  color: var(--accent);
+  display: inline-flex;
+}
+
+/* ==========================================================================
+   Screen 3: Active Round (Countdown & Play Stage)
+   ========================================================================== */
+
+.arena-wrap {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  display: grid;
+  gap: 16px;
+}
+
+.arena-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.arena-round-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.arena-clock-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.arena-clock {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+  min-width: 84px;
+  text-align: end;
+}
+
+.arena-clock.urgent {
+  color: var(--accent);
+}
+
+/* GPU-composited progress rail — fills from start edge (right in RTL) */
+.time-rail {
+  height: 4px;
+  width: 100%;
+  background-color: var(--raised);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.time-rail-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(1);
+  will-change: transform;
+}
+
+[dir='rtl'] .time-rail-fill {
+  transform-origin: right center;
+}
+
+/* Countdown Panel */
+.countdown-stage {
+  padding: 64px 24px;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.countdown-digit {
+  font-size: clamp(72px, 12vw, 112px);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--accent);
+}
+
+/* Moment 1: Stay Awake — Tactile 4-Pad Keypad */
+.prompt-card {
+  padding: 24px;
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  font-size: clamp(19px, 2.4vw, 24px);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+  text-align: start;
+}
+
+.answer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.answer-pad {
+  position: relative;
+  min-height: 92px;
+  padding: 16px 20px;
+  border: 1px solid rgba(31, 27, 22, 0.14);
+  border-radius: var(--r-card);
+  color: #fdfbf7;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: start;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 3px 0 rgba(31, 27, 22, 0.18);
+  transition:
+    transform var(--dur-fast) var(--ease),
+    opacity var(--dur-fast) var(--ease),
+    filter var(--dur-fast) var(--ease);
+}
+
+.answer-pad:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.answer-pad:active:not(:disabled) {
+  transform: translateY(2px) scale(0.985);
+}
+
+.answer-pad:disabled {
+  cursor: default;
+}
+
+.answer-pad.pad-0 { background-color: var(--pad-0); }
+.answer-pad.pad-1 { background-color: var(--pad-1); }
+.answer-pad.pad-2 { background-color: var(--pad-2); }
+.answer-pad.pad-3 { background-color: var(--pad-3); }
+
+.answer-pad.is-dim {
+  opacity: 0.32;
+  box-shadow: none;
+}
+
+.answer-pad.is-selected {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.pad-keycap {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-keycap);
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-family: 'JetBrains Mono', 'Thmanyah Serif Text', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  display: grid;
+  place-items: center;
+}
+
+.lock-strip {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.lock-strip-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ok);
+  font-weight: 500;
+}
+
+/* Moment 2: Close the Distracting Tabs — Realistic Browser Window Frame */
+.browser-frame {
+  border-radius: var(--r-card);
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.browser-chrome {
+  height: 44px;
+  padding-inline: 16px;
+  background-color: var(--raised);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.window-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.window-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(31, 27, 22, 0.16);
+}
+
+.browser-url {
+  flex: 1;
+  max-width: 360px;
+  height: 28px;
+  padding-inline: 12px;
+  border-radius: 6px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.browser-counter {
+  font-size: 13px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.browser-counter strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.browser-counter .err-count {
+  color: var(--err);
+  margin-inline-start: 8px;
+}
+
+.browser-body {
+  padding: 16px;
+}
+
+.browser-instruction {
+  font-size: 15px;
+  color: var(--ink-2);
+  margin-bottom: 16px;
+  text-align: start;
+}
+
+.browser-instruction code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--raised);
+  color: var(--ink);
+}
+
+.tabs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.browser-tab {
+  padding: 12px 14px;
+  border-radius: var(--r-control);
+  background-color: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  display: grid;
+  gap: 8px;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    opacity var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.browser-tab:hover:not(:disabled) {
+  border-color: var(--ink-2);
+  background-color: #ffffff;
+}
+
+.browser-tab:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.browser-tab:disabled {
+  cursor: default;
+}
+
+.browser-tab.is-closed {
+  background-color: var(--ok-soft);
+  border-color: rgba(29, 122, 70, 0.3);
+  opacity: 0.55;
+}
+
+.browser-tab.is-closed .tab-title {
+  text-decoration: line-through;
+}
+
+.browser-tab.is-wrong {
+  background-color: var(--err-soft);
+  border-color: rgba(185, 43, 39, 0.4);
+}
+
+.tab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink-2);
+}
+
+.tab-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.tab-domain {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* Moment 3: Time Stopper — Precision Lecture Stopwatch */
+.stopper-stage {
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 32px 24px;
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.stopper-readout {
+  font-size: clamp(52px, 8.5vw, 92px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.stopper-readout.is-near {
+  color: var(--accent);
+}
+
+.stopper-readout.is-exact {
+  color: var(--ok);
+}
+
+.stopper-readout.is-over {
+  color: var(--err);
+}
+
+.stopper-ruler {
+  width: 100%;
+  max-width: 560px;
+  display: grid;
+  gap: 8px;
+}
+
+.ruler-track {
+  position: relative;
+  height: 12px;
+  background-color: var(--raised);
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  direction: ltr;
+}
+
+.ruler-zero-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 16%;
+  transform: translateX(-50%);
+  background-color: var(--accent-soft);
+  border-left: 1px solid rgba(201, 68, 30, 0.25);
+  border-right: 1px solid rgba(201, 68, 30, 0.25);
+}
+
+.ruler-zero-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background-color: var(--accent);
+}
+
+.ruler-needle {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 0;
+  width: 6px;
+  margin-left: -3px;
+  border-radius: 3px;
+  background-color: var(--ink);
+  will-change: transform;
+}
+
+.ruler-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.ruler-labels strong {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.stopper-btn {
+  min-width: 248px;
+  height: 56px;
+  padding-inline: 28px;
+  font-size: 16px;
+}
+
+.stopper-btn .pad-keycap {
+  width: auto;
+  padding-inline: 8px;
+}
+
+.stopper-verdict {
+  font-size: 15px;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stopper-verdict.is-good {
+  color: var(--ok);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Screen 4: Round Results (Asymmetric Personal Summary + Top 10 Standings)
+   ========================================================================== */
+
+.results-layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.results-side {
+  display: grid;
+  gap: 16px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.stat-box {
+  padding: 16px;
+  border-radius: var(--r-control);
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 4px;
+}
+
+.stat-figure {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.stat-figure.is-accent {
+  color: var(--accent);
+}
+
+.reveal-box {
+  display: grid;
+  gap: 8px;
+}
+
+.reveal-answer {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Structured Standings Table — logical start/end alignment */
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.standings-table th {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+  text-align: start;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.standings-table th.num-col,
+.standings-table td.num-col {
+  text-align: end;
+}
+
+.standings-table td {
+  height: 44px;
+  padding-inline: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.standings-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.standings-table tr.is-me td {
+  background-color: var(--accent-soft);
+}
+
+.score-bar-track {
+  width: 88px;
+  height: 4px;
+  background-color: var(--raised);
+  border-radius: 2px;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-end: 10px;
+}
+
+.score-bar-fill {
+  height: 100%;
+  background-color: var(--ink-3);
+}
+
+.standings-table tr.is-me .score-bar-fill {
+  background-color: var(--accent);
+}
+
+/* ==========================================================================
+   Screen 5: Final Podium (Architectural 3-Step Paper & Ink Podium)
+   ========================================================================== */
+
+.podium-layout {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  display: grid;
+  gap: 24px;
+}
+
+.podium-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.podium-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.podium-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 16px;
+}
+
+.podium-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-card);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.podium-card.place-1 {
+  min-height: 200px;
+  border-top: 3px solid var(--accent);
+}
+
+.podium-card.place-2 {
+  min-height: 164px;
+}
+
+.podium-card.place-3 {
+  min-height: 136px;
+}
+
+.podium-card.is-empty {
+  opacity: 0.4;
+}
+
+.podium-rank {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.podium-card.place-1 .podium-rank {
+  color: var(--accent);
+}
+
+.podium-name {
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.podium-score {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Quiet Footer Rail & Collapsible Network Test Bench Drawer
+   ========================================================================== */
+
+.footer-wrap {
+  position: relative;
+  background-color: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.bench-drawer {
+  border-bottom: 1px solid var(--line);
+  background-color: var(--bg);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: drawer-open var(--dur-mid) var(--ease) both;
+}
+
+@keyframes drawer-open {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bench-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.seg-btn {
+  height: 32px;
+  padding-inline: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background-color: var(--surface);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.seg-btn:hover {
+  background-color: var(--raised);
+  color: var(--ink);
+}
+
+.seg-btn.is-active {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.footer-bar {
+  height: 44px;
+  padding-inline: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.bench-toggle {
+  height: 32px;
+  padding-inline: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background-color: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.bench-toggle:hover {
+  background-color: var(--raised);
+  color: var(--ink);
+}
+
+.bench-toggle.is-flagged {
+  border-color: rgba(201, 68, 30, 0.35);
+  color: var(--accent);
+}
+
+/* Quiet Toast — logical inset-inline-end & border-inline-start */
+.toast {
+  position: fixed;
+  inset-inline-end: 24px;
+  bottom: 56px;
+  padding: 12px 16px;
+  border-radius: var(--r-control);
+  background-color: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-md);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 40;
+  animation: drawer-open var(--dur-mid) var(--ease) both;
+}
+
+.toast.success { border-inline-start: 3px solid var(--ok); }
+.toast.warn { border-inline-start: 3px solid var(--warn); }
+.toast.error { border-inline-start: 3px solid var(--err); }
+
+/* ==========================================================================
+   Pre-Entry Profile & 15 Saudi Universities Picker
+   ========================================================================== */
+
+.onboard-wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  display: grid;
+  gap: 24px;
+}
+
+.onboard-head {
+  display: grid;
+  gap: 8px;
+  max-width: 640px;
+}
+
+.onboard-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 260px) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.uni-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.uni-card {
+  position: relative;
+  padding: 16px 12px;
+  border-radius: var(--r-card);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.uni-card:hover {
+  border-color: var(--line-strong);
+  background-color: #ffffff;
+}
+
+.uni-card:active {
+  transform: scale(0.985);
+}
+
+.uni-card.is-selected {
+  border-color: var(--accent);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.uni-check {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+.uni-logo-box {
+  width: 116px;
+  height: 76px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.uni-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.uni-card-name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.uni-card-city {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* Compact player profile strip on Home & small university emblem across Lobby / Results */
+.profile-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--r-card);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  max-width: 540px;
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.uni-badge {
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.uni-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.uni-mini {
+  width: 28px;
+  height: 28px;
+  padding: 3px;
+  border-radius: 6px;
+  background-color: #ffffff;
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.uni-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Fixed player cap display + Rounds range slider */
+.fixed-cap-box {
+  height: 44px;
+  padding-inline: 12px;
+  border-radius: var(--r-control);
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.fixed-cap-box strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.slider-field {
+  display: grid;
+  gap: 8px;
+}
+
+.slider-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.slider-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background-color: var(--raised);
+  border: 1px solid var(--line);
+  outline: none;
+  cursor: pointer;
+}
+
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 1px 3px rgba(31, 27, 22, 0.25);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.range-slider::-webkit-slider-thumb:hover {
+  background-color: var(--accent-hover);
+  transform: scale(1.08);
+}
+
+.range-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 1px 3px rgba(31, 27, 22, 0.25);
+  cursor: pointer;
+}
+
+.range-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* Home University Points Leaderboard */
+.home-stack {
+  display: grid;
+  gap: 32px;
+}
+
+.uni-lb-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.uni-lb-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Digital Thmanyah Sans for all small UI labels, captions, telemetry, and compact controls */
+.telemetry-rail,
+.meta,
+.field-label,
+.game-index-desc,
+.game-option-desc,
+.fact-row,
+.browser-counter,
+.ruler-labels,
+.standings-table th,
+.footer-bar,
+.bench-toggle,
+.seg-btn,
+.btn-sm,
+.lock-strip,
+.toast,
+.uni-card-city,
+.fixed-cap-box,
+.range-ticks {
+  font-family: var(--font-digital);
+}
+
+@media (max-width: 1024px) {
+  .uni-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .onboard-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .uni-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Responsive Mobile Breakpoints
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .topbar,
+  .footer-bar,
+  .bench-drawer {
+    padding-inline: 16px;
+  }
+
+  .stage {
+    padding: 20px 16px;
+    justify-content: flex-start;
+  }
+
+  .home-split,
+  .lobby-layout,
+  .results-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .podium-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .podium-card.place-1,
+  .podium-card.place-2,
+  .podium-card.place-3 {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .join-row,
+  .answer-grid,
+  .tabs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .score-bar-track {
+    display: none;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@game-platform/server",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@game-platform/protocol": "*",
+    "@game-platform/engine": "*",
+    "@game-platform/games": "*",
+    "@game-platform/transport-ws": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5"
+  }
+}

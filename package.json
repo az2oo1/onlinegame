@@ -1,0 +1,28 @@
+{
+  "name": "kahoot-scale-game-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "packages/transports/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @game-platform/protocol && npm run build -w @game-platform/engine && npm run build -w @game-platform/games && npm run build -w @game-platform/transport-ws && npm run build -w @game-platform/transport-adapters && npm run build -w @game-platform/server && npm run build -w @game-platform/web",
+    "dev:server": "npm run dev --workspace=@game-platform/server",
+    "dev:web": "npm run dev --workspace=@game-platform/web",
+    "start": "npm run start --workspace=@game-platform/server",
+    "test": "vitest run",
+    "test:chaos": "tsx tests/chaos/chaos-suite.ts",
+    "loadtest:100": "tsx tests/loadtest/run-loadtest.ts --scenario=single-room-100",
+    "loadtest:500": "tsx tests/loadtest/run-loadtest.ts --scenario=500-rooms-8",
+    "loadtest:break": "tsx tests/loadtest/run-loadtest.ts --scenario=breaking-point",
+    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}
